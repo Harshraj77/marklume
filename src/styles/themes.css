@@ -1,0 +1,20 @@
+/* ---------------------------------------------------------------------------------------------
+   Themes. Each theme sets the same tokens; everything else in the app derives from them.
+   --bg/--bg2/--panel  surfaces          --fg body ink, --fg2 heading ink, --muted secondary text
+   --a1…--a5           accents (a1 is the interactive tint; a1–a5 colour sections, syntax, diagrams)
+   --on-accent         text on a filled a1 button
+   Contrast is enforced by tests/themes.test.js. Add a theme: a block here + an entry in src/themes.js.
+   --------------------------------------------------------------------------------------------- */
+[data-theme=midnight]{--bg:#101013;--bg2:#16161a;--panel:#1c1c21;--fg:#d9d9df;--fg2:#f5f5f7;--muted:#9a9aa3;--border:#2b2b32;--a1:#6ea8ff;--a2:#b79bff;--a3:#52d6a2;--a4:#ffb45e;--a5:#ff82a4;--code-bg:#17171b;--on-accent:#071426;--link:#6ea8ff;--glow:rgba(110,168,255,.14)}
+[data-theme=aurora]{--bg:#0b1314;--bg2:#0f1a1b;--panel:#142223;--fg:#d5e2e0;--fg2:#f0faf8;--muted:#8ea6a3;--border:#223435;--a1:#45d6c3;--a2:#a9d86e;--a3:#62c6f5;--a4:#f4a9d0;--a5:#ffb37d;--code-bg:#0f191a;--on-accent:#04201c;--link:#45d6c3;--glow:rgba(69,214,195,.14)}
+[data-theme=sunset]{--bg:#151013;--bg2:#1c1519;--panel:#241a1f;--fg:#e4d8d6;--fg2:#fcf2ef;--muted:#ac989b;--border:#382a31;--a1:#ff8e6b;--a2:#ffbb60;--a3:#ff86b1;--a4:#f3d577;--a5:#c9a0ff;--code-bg:#1b1418;--on-accent:#2a0d04;--link:#ff8e6b;--glow:rgba(255,142,107,.14)}
+[data-theme=ocean]{--bg:#0a131f;--bg2:#0e1a29;--panel:#132133;--fg:#d3e0ec;--fg2:#eef7ff;--muted:#8ba2b9;--border:#22344a;--a1:#5ac8fa;--a2:#85aeff;--a3:#6fe0bf;--a4:#ffd27c;--a5:#ff98c0;--code-bg:#0e1928;--on-accent:#03202e;--link:#5ac8fa;--glow:rgba(90,200,250,.14)}
+[data-theme=sakura]{--bg:#151016;--bg2:#1c151e;--panel:#251b27;--fg:#e4d9e5;--fg2:#faf0fa;--muted:#aa98ad;--border:#392b3c;--a1:#ff8fc8;--a2:#c6b4ff;--a3:#81e0b9;--a4:#f6d98c;--a5:#ffa462;--code-bg:#1b141d;--on-accent:#30071d;--link:#ff8fc8;--glow:rgba(255,143,200,.14)}
+[data-theme=graphite]{--bg:#1c1c1e;--bg2:#232326;--panel:#2a2a2e;--fg:#dadade;--fg2:#f5f5f7;--muted:#a1a1a8;--border:#3a3a40;--a1:#6aaeff;--a2:#c29aff;--a3:#5fd98d;--a4:#ffc460;--a5:#ff8178;--code-bg:#232326;--on-accent:#051424;--link:#6aaeff;--glow:rgba(106,174,255,.14)}
+[data-theme=contrast]{--bg:#000000;--bg2:#0a0a0a;--panel:#121212;--fg:#f4f4f4;--fg2:#ffffff;--muted:#bdbdbd;--border:#484848;--a1:#ffd400;--a2:#00e5ff;--a3:#39ff14;--a4:#ff9f1c;--a5:#ff6680;--code-bg:#0c0c0c;--on-accent:#000000;--link:#ffd400;--glow:rgba(255,212,0,.14)}
+[data-theme=paper]{--bg:#fbfbfd;--bg2:#f5f5f7;--panel:#ffffff;--fg:#333336;--fg2:#1d1d1f;--muted:#6b6b70;--border:#e3e3e8;--a1:#0066cc;--a2:#7b3fc9;--a3:#0a7350;--a4:#a35100;--a5:#c2255c;--code-bg:#f5f5f7;--on-accent:#ffffff;--link:#0066cc;--glow:rgba(0,102,204,.08)}
+[data-theme=sepia]{--bg:#f8f2e4;--bg2:#f2ead8;--panel:#fdf9ef;--fg:#43382e;--fg2:#291f17;--muted:#72634e;--border:#e6dac0;--a1:#98480f;--a2:#2b5a87;--a3:#4a671d;--a4:#855600;--a5:#9b2e49;--code-bg:#f1e9d5;--on-accent:#ffffff;--link:#98480f;--glow:rgba(152,72,15,.08)}
+[data-theme=mint]{--bg:#f6fbf9;--bg2:#ecf6f2;--panel:#ffffff;--fg:#2b3a36;--fg2:#12241f;--muted:#566c66;--border:#dbebe4;--a1:#0a7163;--a2:#2256b3;--a3:#2b7331;--a4:#945600;--a5:#ab2863;--code-bg:#eef6f3;--on-accent:#ffffff;--link:#0a7163;--glow:rgba(10,113,99,.08)}
+[data-theme=lavender]{--bg:#faf9ff;--bg2:#f2f0fc;--panel:#ffffff;--fg:#35314a;--fg2:#1f1a36;--muted:#68627f;--border:#e6e2f6;--a1:#6a3fd0;--a2:#ab2c76;--a3:#0a6c7e;--a4:#945200;--a5:#bb2c37;--code-bg:#f3f1fc;--on-accent:#ffffff;--link:#6a3fd0;--glow:rgba(106,63,208,.08)}
+[data-theme=solarized]{--bg:#fdf6e3;--bg2:#f5eed8;--panel:#fffbee;--fg:#374a52;--fg2:#0b3440;--muted:#5c6f75;--border:#e8e0c8;--a1:#1a6aa6;--a2:#17736b;--a3:#596800;--a4:#836000;--a5:#ad3d0f;--code-bg:#f4ecd4;--on-accent:#ffffff;--link:#1a6aa6;--glow:rgba(26,106,166,.08)}
+[data-theme=cloud]{--bg:#f5f7fb;--bg2:#ebeff6;--panel:#ffffff;--fg:#2e3644;--fg2:#141b29;--muted:#5a6375;--border:#dfe4ee;--a1:#1d59d4;--a2:#6d35d0;--a3:#046c4e;--a4:#a04f00;--a5:#bd163d;--code-bg:#eef1f7;--on-accent:#ffffff;--link:#1d59d4;--glow:rgba(29,89,212,.08)}

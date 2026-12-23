@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="midnight" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Marklume</title>
+  <meta name="description" content="A beautiful, private reader for Markdown reports. Themes, highlights, focus mode, diagrams and math. Everything stays in your browser.">
+  <meta name="theme-color" content="#101013">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <script src="./theme-init.js"></script>
+</head>
+<body>
+  <a class="skip" href="#doc">Skip to document</a>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div id="progress" aria-hidden="true"></div>
+
+  <header id="topbar">
+    <button class="btn icon" id="btnSide" data-icon="sidebar" aria-label="Toggle sidebar" title="Toggle sidebar (⌘B)"></button>
+    <button class="btn icon" id="btnBack" data-icon="back" aria-label="Back to previous document" title="Back" hidden></button>
+    <a class="brand" href="./" aria-label="Marklume home"><span class="logo" data-icon="logo"></span><span class="brand-name">Marklume</span></a>
+    <div id="docTitle" aria-live="polite"></div>
+    <div class="spacer"></div>
+    <div class="menu-wrap">
+      <button class="btn primary" id="btnOpen" aria-haspopup="menu" aria-expanded="false"><span data-icon="file"></span><span class="lbl">Open</span><span data-icon="chevron-down" class="caret"></span></button>
+      <div class="pop menu" id="openMenu" role="menu" hidden>
+        <button role="menuitem" data-act="openFile"><span data-icon="file"></span>Open file…<kbd>⌘O</kbd></button>
+        <button role="menuitem" data-act="openFolder"><span data-icon="folder"></span>Open folder…</button>
+        <button role="menuitem" data-act="paste"><span data-icon="clipboard"></span>Paste Markdown…</button>
+        <hr>
+        <button role="menuitem" data-act="sample"><span data-icon="sparkle"></span>Try the sample report</button>
+      </div>
+    </div>
+    <button class="btn icon" id="btnFind" data-icon="search" aria-label="Find in document" title="Find (⌘F)"></button>
+    <button class="btn icon" id="btnFocus" data-icon="target" aria-label="Focus mode" aria-pressed="false" title="Focus mode (F)"></button>
+    <button class="btn icon" id="btnPalette" data-icon="command" aria-label="Command palette" title="Command palette (⌘K)"></button>
+    <button class="btn icon" id="btnPrint" data-icon="printer" aria-label="Print or save as PDF" title="Print / Save as PDF (⌘P)"></button>
+    <button class="btn icon" id="btnSettings" data-icon="sliders" aria-label="Appearance" aria-haspopup="dialog" aria-expanded="false" title="Appearance"></button>
+  </header>
+
+  <div id="scrim" hidden></div>
+  <aside id="sidebar" aria-label="Sidebar">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="files" aria-selected="true"><span data-icon="folder"></span>Files</button>
+      <button role="tab" data-tab="outline" aria-selected="false"><span data-icon="list"></span>Outline</button>
+      <button role="tab" data-tab="marks" aria-selected="false"><span data-icon="pen"></span>Marks<em id="marksCount" hidden></em></button>
+    </div>
+    <section class="panel" id="panelFiles" role="tabpanel"></section>
+    <section class="panel" id="panelOutline" role="tabpanel" hidden></section>
+    <section class="panel" id="panelMarks" role="tabpanel" hidden></section>
+  </aside>
+
+  <main id="main">
+    <article id="doc" tabindex="-1"></article>
+  </main>
+
+  <!-- floating UI -->
+  <div class="pop settings" id="settings" role="dialog" aria-label="Appearance" hidden></div>
+  <div class="pop findbar" id="findbar" role="search" hidden>
+    <span data-icon="search"></span>
+    <input id="findInput" type="search" placeholder="Find in document" aria-label="Find in document" autocomplete="off" spellcheck="false">
+    <span id="findCount" aria-live="polite"></span>
+    <button class="btn icon sm" id="findPrev" data-icon="chevron-up" aria-label="Previous match"></button>
+    <button class="btn icon sm" id="findNext" data-icon="chevron-down" aria-label="Next match"></button>
+    <button class="btn icon sm" id="findClose" data-icon="x" aria-label="Close search"></button>
+  </div>
+  <div class="pop hlbar" id="hlbar" hidden></div>
+
+  <dialog id="palette" aria-label="Command palette">
+    <div class="pal-input"><span data-icon="command"></span><input id="palInput" placeholder="Type a command, file or heading…" aria-label="Command palette" autocomplete="off" spellcheck="false"></div>
+    <div id="palList" role="listbox"></div>
+    <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> run</span><span><kbd>esc</kbd> close</span></div>
+  </dialog>
+
+  <dialog id="pasteDlg" aria-label="Paste Markdown">
+    <form method="dialog">
+      <h3>Paste Markdown</h3>
+      <p class="muted">Paste a report straight from Claude (or anywhere). It stays in your browser.</p>
+      <textarea id="pasteText" placeholder="# My report&#10;&#10;Paste your Markdown here…" spellcheck="false"></textarea>
+      <div class="row end">
+        <button class="btn" value="cancel">Cancel</button>
+        <button class="btn primary" id="pasteGo" value="ok">Read it</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="helpDlg" aria-label="Keyboard shortcuts">
+    <form method="dialog">
+      <h3>Keyboard shortcuts</h3>
+      <dl>
+        <dt><kbd>⌘K</kbd></dt><dd>Command palette</dd>
+        <dt><kbd>⌘O</kbd></dt><dd>Open a file</dd>
+        <dt><kbd>⌘V</kbd></dt><dd>Read what is on the clipboard</dd>
+        <dt><kbd>⌘F</kbd> <kbd>/</kbd></dt><dd>Find in document</dd>
+        <dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next / previous heading</dd>
+        <dt><kbd>O</kbd></dt><dd>Fold or unfold the current section</dd>
+        <dt><kbd>1</kbd>–<kbd>5</kbd></dt><dd>Highlight the selection</dd>
+        <dt><kbd>F</kbd></dt><dd>Focus mode</dd>
+        <dt><kbd>⌘B</kbd></dt><dd>Sidebar</dd>
+        <dt><kbd>⌘+</kbd> <kbd>⌘−</kbd></dt><dd>Text size</dd>
+        <dt><kbd>?</kbd></dt><dd>This list</dd>
+      </dl>
+      <div class="row end"><button class="btn primary" value="ok">Close</button></div>
+    </form>
+  </dialog>
+
+  <div id="changesPill" class="pill" role="status" hidden><span id="changesText"></span><button class="btn" id="changesNext" type="button">Next</button><button class="btn icon sm" id="changesClose" data-icon="x" type="button" aria-label="Dismiss changes"></button></div>
+  <div id="timeLeft" class="pill" aria-hidden="true" hidden></div>
+  <div id="lightbox" hidden><img alt=""></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="fileInput" accept=".md,.markdown,.mdown,.mkd,.mdx,.txt,text/markdown,text/plain" hidden>
+  <input type="file" id="folderInput" webkitdirectory multiple hidden>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

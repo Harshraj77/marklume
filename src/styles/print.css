@@ -1,0 +1,20 @@
+/* Print / "Save as PDF": keeps the current theme, expands every section, drops the app chrome. */
+@page{margin:0}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important;backdrop-filter:none!important}
+  html,body{background:var(--bg)!important;min-height:0}
+  body::before{display:none}
+  figure.diagram,.codeblock{box-shadow:inset 0 0 0 1px var(--hair)!important}
+  #topbar,#sidebar,#bg,#progress,#scrim,.pop,#palette,#pasteDlg,#lightbox,#toast,.codehead .copy,.fold,.grab,.tbl-copy,.pill,.skip,#helpDlg,.sec.collapsed>.sec-head::after,#doc th.sortable::after{display:none!important}
+  #doc .changed{box-shadow:none!important;background-color:transparent!important}
+  /* page margins as padding that is cloned onto every page fragment, so the theme colour bleeds to the paper edge */
+  #main{padding:13mm 14mm!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  #doc{max-width:none}
+  .rv,html.focus #doc .sec-head,html.focus #doc .sec-inner>*{opacity:1!important;transform:none!important}
+  .sec-body{display:block!important}.sec-inner{overflow:visible!important}
+  .sec-head{break-after:avoid;margin-left:0}
+  .codeblock,.tbl,.callout,figure.diagram,#doc blockquote,#doc img,#doc details,tr,.math.display{break-inside:avoid;transform:none!important}
+  .codeblock pre{white-space:pre-wrap;overflow:visible}
+  .tbl,figure.diagram{overflow:visible}
+  #doc a{border-bottom:0}
+}
